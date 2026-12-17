@@ -1,0 +1,10 @@
+# Local Quiet.md data
+/.quiet/
+
+# JavaScript dependencies and debug logs
+node_modules/
+npm-debug.log*
+
+# OS metadata
+.DS_Store
+Thumbs.db
