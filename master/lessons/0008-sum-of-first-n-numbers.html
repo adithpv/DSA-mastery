@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>0008 · Sum of the First N Numbers — Visual Lesson</title>
+    <link rel="stylesheet" href="../assets/lesson.css">
+    <script src="../assets/lesson.js" defer></script>
+</head>
+<body>
+    <nav class="topbar">
+        <a href="../course/recursion/README.md">← Recursion course</a>
+        <span>Recursion · Visual lesson</span>
+        <a href="../lessons/README.md">All lessons</a>
+    </nav>
+    <main>
+        <header class="hero">
+            <p class="eyebrow">Pattern · Linear recursion</p>
+            <h1>Sum of the First N Numbers</h1>
+            <p class="lede">Follow n = 3 down to zero, then watch each waiting call add its own number.</p>
+        </header>
+
+        <div class="signal">
+            <div class="signal-icon">💡</div>
+            <div><strong>Recognition signal</strong><br>Set aside the last number. What remains is the same sum with one fewer term.</div>
+        </div>
+
+        <section class="grid">
+            <article class="card">
+                <h2>The three terms</h2>
+                <div class="array">
+                    <span class="cell keep">1</span>
+                    <span class="cell read">2</span>
+                    <span class="cell">3</span>
+                </div>
+            </article>
+            <article class="card">
+                <h2>Inside one call</h2>
+                <ul class="state-list"><li>Each call keeps its own n.</li><li>The returned value is the sum through that n.</li></ul>
+            </article>
+        </section>
+
+        <section class="trace" data-trace>
+            <h2>Walk one small input</h2>
+            <article class="trace-step"><h3>Call with 3</h3><p>3 + ? &nbsp; · &nbsp; Wait for the sum through 2.</p></article>
+            <article class="trace-step"><h3>Call with 2</h3><p>3 + (2 + ?) &nbsp; · &nbsp; Two additions are waiting.</p></article>
+            <article class="trace-step"><h3>Call with 1</h3><p>3 + (2 + (1 + ?)) &nbsp; · &nbsp; Ask for the empty sum.</p></article>
+            <article class="trace-step"><h3>Return 0</h3><p>3 + (2 + (1 + 0)) &nbsp; · &nbsp; No more calls are needed.</p></article>
+            <article class="trace-step"><h3>Return 1</h3><p>1 + 0 = 1 &nbsp; · &nbsp; The call with 2 receives 1.</p></article>
+            <article class="trace-step"><h3>Return 3</h3><p>2 + 1 = 3 &nbsp; · &nbsp; The call with 3 receives 3.</p></article>
+            <article class="trace-step"><h3>Return 6</h3><p>3 + 3 = 6 &nbsp; · &nbsp; The original call returns the total.</p></article>
+            <div class="trace-controls"><button data-previous>Previous</button><strong data-counter></strong><button data-next>Next</button></div>
+        </section>
+
+        <section class="grid">
+            <article class="card"><h2>The invariant</h2><p class="invariant">Each call returns the sum from 1 through its own n. The empty sum is zero.</p></article>
+            <article class="card"><h2>The algorithm</h2><pre><code>function sumFirstNNumbers(n) {
+    if (n === 0) return 0;
+
+    return n + sumFirstNNumbers(n - 1);
+}</code></pre></article>
+        </section>
+
+        <section class="card">
+            <h2>What to remember</h2>
+            <p class="warning"><strong>Most likely mistake:</strong> Forgetting to return the sum leaves the caller with undefined.</p>
+            <div class="complexity"><div class="metric"><b>O(n) time</b>n additions.</div><div class="metric"><b>O(n) space</b>Up to n + 1 active calls.</div></div>
+            <p><a href="../course/recursion/01-sum-of-first-n-numbers/prompt.md">Prompt</a> · <a href="../course/recursion/explanation.md">Recursion pattern</a></p>
+        </section>
+
+        <section class="recall">
+            <h2>Check your memory</h2>
+            <details><summary>Why does the call with 2 return 3?</summary><p>It adds its own 2 to the 1 returned by the smaller call.</p></details>
+            <p>Ask the agent follow-up questions if any state transition is unclear.</p>
+        </section>
+    </main>
+</body>
+</html>

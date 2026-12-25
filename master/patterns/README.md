@@ -7,5 +7,6 @@ A pattern is a reusable relationship between the problem's constraints and the s
 - [Running prefix state](running-prefix-state.md)
 - [Backward merge](backward-merge.md)
 - [Running streak](running-streak.md)
+- [Recursion](../course/recursion/explanation.md)
 
 Before opening a pattern document during review, try to state its recognition clues, state variables, invariant, and complexity from memory.

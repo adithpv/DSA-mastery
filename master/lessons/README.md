@@ -9,3 +9,4 @@ Open these HTML files in course order. Each lesson is also linked from its probl
 5. [`0005-merge-sorted-array.html`](0005-merge-sorted-array.html)
 6. [`0006-move-zeroes.html`](0006-move-zeroes.html)
 7. [`0007-max-consecutive-ones.html`](0007-max-consecutive-ones.html)
+8. [Sum of the First N Numbers](0008-sum-of-first-n-numbers.html)
